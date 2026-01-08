@@ -1,0 +1,47 @@
+# Mechanochemical GNN Configuration
+
+model:
+  # Protein encoder
+  protein_input_dim: 25  # Residue features
+  ligand_input_dim: 18   # Atom features
+  
+  # Architecture dimensions
+  hidden_dim: 512
+  physics_output_dim: 128
+  prediction_hidden_dims: [256, 128]
+  
+  # Graph Attention Network
+  gat_heads: 4
+  dropout: 0.2
+
+training:
+  # Data
+  data_dir: "data/processed/graphs"
+  batch_size: 32
+  num_workers: 4
+  
+  # Optimization
+  learning_rate: 1e-3
+  weight_decay: 1e-5
+  num_epochs: 100
+  
+  # Scheduler
+  T_0: 10
+  T_mult: 1
+  
+  # Checkpoints
+  checkpoint_dir: "outputs/models"
+  save_frequency: 10
+  
+  # Logging
+  use_wandb: false
+  log_dir: "outputs/logs"
+  
+  # Early stopping
+  patience: 20
+  min_delta: 0.001
+
+evaluation:
+  test_split: 0.15
+  random_seed: 42
+  metrics: ["mse", "mae", "pearson", "spearman"]
